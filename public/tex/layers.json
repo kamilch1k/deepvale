@@ -1,0 +1,341 @@
+[
+ {
+  "name": "stone",
+  "albedo": "stone_a.jpg",
+  "normal": "stone_n.jpg",
+  "orm": "stone_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "dirt",
+  "albedo": "dirt_a.jpg",
+  "normal": "dirt_n.jpg",
+  "orm": "dirt_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "grass",
+  "albedo": "grass_a.jpg",
+  "normal": "grass_n.jpg",
+  "orm": "grass_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "grass_side",
+  "albedo": "grass_side_a.jpg",
+  "normal": "grass_side_n.jpg",
+  "orm": "grass_side_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "sand",
+  "albedo": "sand_a.jpg",
+  "normal": "sand_n.jpg",
+  "orm": "sand_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "gravel",
+  "albedo": "gravel_a.jpg",
+  "normal": "gravel_n.jpg",
+  "orm": "gravel_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "snow",
+  "albedo": "snow_a.jpg",
+  "normal": "snow_n.jpg",
+  "orm": "snow_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "bark",
+  "albedo": "bark_a.jpg",
+  "normal": "bark_n.jpg",
+  "orm": "bark_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "log_top",
+  "albedo": "log_top_a.jpg",
+  "normal": "log_top_n.jpg",
+  "orm": "log_top_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "leaves",
+  "albedo": "leaves_a.png",
+  "normal": "leaves_n.jpg",
+  "orm": "leaves_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "planks",
+  "albedo": "planks_a.jpg",
+  "normal": "planks_n.jpg",
+  "orm": "planks_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "cobble",
+  "albedo": "cobble_a.jpg",
+  "normal": "cobble_n.jpg",
+  "orm": "cobble_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "stone_bricks",
+  "albedo": "stone_bricks_a.jpg",
+  "normal": "stone_bricks_n.jpg",
+  "orm": "stone_bricks_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "mossy_bricks",
+  "albedo": "mossy_bricks_a.jpg",
+  "normal": "mossy_bricks_n.jpg",
+  "orm": "mossy_bricks_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "castle_wall",
+  "albedo": "castle_wall_a.jpg",
+  "normal": "castle_wall_n.jpg",
+  "orm": "castle_wall_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "sandstone",
+  "albedo": "sandstone_a.jpg",
+  "normal": "sandstone_n.jpg",
+  "orm": "sandstone_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "glass",
+  "albedo": "glass_a.png",
+  "normal": "glass_n.jpg",
+  "orm": "glass_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "water",
+  "albedo": "water_a.jpg",
+  "normal": "water_n.jpg",
+  "orm": "water_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "coal_ore",
+  "albedo": "coal_ore_a.jpg",
+  "normal": "coal_ore_n.jpg",
+  "orm": "coal_ore_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "iron_ore",
+  "albedo": "iron_ore_a.jpg",
+  "normal": "iron_ore_n.jpg",
+  "orm": "iron_ore_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "gold_ore",
+  "albedo": "gold_ore_a.jpg",
+  "normal": "gold_ore_n.jpg",
+  "orm": "gold_ore_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "gem_ore",
+  "albedo": "gem_ore_a.jpg",
+  "normal": "gem_ore_n.jpg",
+  "orm": "gem_ore_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "bedrock",
+  "albedo": "bedrock_a.jpg",
+  "normal": "bedrock_n.jpg",
+  "orm": "bedrock_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "torch",
+  "albedo": "torch_a.png",
+  "normal": "torch_n.jpg",
+  "orm": "torch_m.jpg",
+  "cutout": true,
+  "emissive": true
+ },
+ {
+  "name": "tall_grass",
+  "albedo": "tall_grass_a.png",
+  "normal": "tall_grass_n.jpg",
+  "orm": "tall_grass_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "flower_red",
+  "albedo": "flower_red_a.png",
+  "normal": "flower_red_n.jpg",
+  "orm": "flower_red_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "flower_yellow",
+  "albedo": "flower_yellow_a.png",
+  "normal": "flower_yellow_n.jpg",
+  "orm": "flower_yellow_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "roof_tiles",
+  "albedo": "roof_tiles_a.jpg",
+  "normal": "roof_tiles_n.jpg",
+  "orm": "roof_tiles_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "thatch",
+  "albedo": "thatch_a.jpg",
+  "normal": "thatch_n.jpg",
+  "orm": "thatch_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "plaster",
+  "albedo": "plaster_a.jpg",
+  "normal": "plaster_n.jpg",
+  "orm": "plaster_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "dark_timber",
+  "albedo": "dark_timber_a.jpg",
+  "normal": "dark_timber_n.jpg",
+  "orm": "dark_timber_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "mossy_cobble",
+  "albedo": "mossy_cobble_a.jpg",
+  "normal": "mossy_cobble_n.jpg",
+  "orm": "mossy_cobble_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "deepstone",
+  "albedo": "deepstone_a.jpg",
+  "normal": "deepstone_n.jpg",
+  "orm": "deepstone_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "workbench_top",
+  "albedo": "workbench_top_a.jpg",
+  "normal": "workbench_top_n.jpg",
+  "orm": "workbench_top_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "workbench_side",
+  "albedo": "workbench_side_a.jpg",
+  "normal": "workbench_side_n.jpg",
+  "orm": "workbench_side_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "forge_front",
+  "albedo": "forge_front_a.jpg",
+  "normal": "forge_front_n.jpg",
+  "orm": "forge_front_m.jpg",
+  "cutout": false,
+  "emissive": true
+ },
+ {
+  "name": "chest_top",
+  "albedo": "chest_top_a.jpg",
+  "normal": "chest_top_n.jpg",
+  "orm": "chest_top_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "chest_side",
+  "albedo": "chest_side_a.jpg",
+  "normal": "chest_side_n.jpg",
+  "orm": "chest_side_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "lava",
+  "albedo": "lava_a.jpg",
+  "normal": "lava_n.jpg",
+  "orm": "lava_m.jpg",
+  "cutout": false,
+  "emissive": true
+ },
+ {
+  "name": "ice",
+  "albedo": "ice_a.jpg",
+  "normal": "ice_n.jpg",
+  "orm": "ice_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "ashstone",
+  "albedo": "ashstone_a.jpg",
+  "normal": "ashstone_n.jpg",
+  "orm": "ashstone_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "pine_bark",
+  "albedo": "pine_bark_a.jpg",
+  "normal": "pine_bark_n.jpg",
+  "orm": "pine_bark_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "pine_leaves",
+  "albedo": "pine_leaves_a.png",
+  "normal": "pine_leaves_n.jpg",
+  "orm": "pine_leaves_m.jpg",
+  "cutout": true
+ },
+ {
+  "name": "mud",
+  "albedo": "mud_a.jpg",
+  "normal": "mud_n.jpg",
+  "orm": "mud_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "iron_block",
+  "albedo": "iron_block_a.jpg",
+  "normal": "iron_block_n.jpg",
+  "orm": "iron_block_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "hay_top",
+  "albedo": "hay_top_a.jpg",
+  "normal": "hay_top_n.jpg",
+  "orm": "hay_top_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "hay_side",
+  "albedo": "hay_side_a.jpg",
+  "normal": "hay_side_n.jpg",
+  "orm": "hay_side_m.jpg",
+  "cutout": false
+ },
+ {
+  "name": "ivy",
+  "albedo": "ivy_a.png",
+  "normal": "ivy_n.jpg",
+  "orm": "ivy_m.jpg",
+  "cutout": true
+ }
+]

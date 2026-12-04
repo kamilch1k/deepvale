@@ -1,0 +1,422 @@
+/* In-game HUD: reticle, belt, vitals, vignette, boss bar, feeds and the debug line. */
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud.behind-panel .reticle,
+.hud.behind-panel .held-name {
+  display: none;
+}
+
+/* Reticle: fine cross plus the mining ring, which starts at twelve o'clock. */
+.reticle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+}
+
+.reticle-cross,
+.reticle-cross::after {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.85);
+}
+
+.reticle-cross {
+  left: 19px;
+  top: 13px;
+  width: 2px;
+  height: 14px;
+}
+
+.reticle-cross::after {
+  content: '';
+  left: -6px;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+}
+
+.reticle-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.reticle.mining .reticle-ring {
+  opacity: 1;
+}
+
+.ring-track,
+.ring-arc {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.ring-track {
+  stroke: rgba(0, 0, 0, 0.4);
+}
+
+.ring-arc {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.7));
+}
+
+/* Bottom cluster: held item name, vitals, belt. */
+.hud-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.held-name {
+  order: -1;
+  height: 22px;
+  font: 600 17px var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-shadow: 0 1px 3px #000, 0 0 10px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.held-name.show {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+.hotbar {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--bronze-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.slot {
+  position: relative;
+  width: var(--slot);
+  height: var(--slot);
+  background: linear-gradient(rgba(42, 36, 28, 0.8), rgba(20, 17, 13, 0.85));
+  border: 1px solid rgba(176, 136, 74, 0.22);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+
+.slot-icon {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+}
+
+.slot.empty .slot-icon {
+  display: none;
+}
+
+.slot-count {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+
+.slot-dur {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 4px;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 1px;
+}
+
+.slot-dur-fill {
+  height: 100%;
+}
+
+.slot-key {
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  font-size: 10px;
+  color: var(--ink-dim);
+  opacity: 0.7;
+}
+
+.hot-slot.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 14px rgba(217, 178, 106, 0.35), inset 0 0 12px rgba(217, 178, 106, 0.18);
+  transform: translateY(-3px);
+}
+
+/* Vitals: health grows from the left, hunger from the right, over the belt's width. */
+.vitals {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  width: calc(var(--slot) * 9 + 4px * 8 + 12px);
+}
+
+.gauge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gauge.hunger {
+  flex-direction: row-reverse;
+}
+
+.gauge-track {
+  display: grid;
+  grid-template-columns: repeat(10, 17px);
+  gap: 2px;
+  padding: 2px;
+  background: rgba(10, 8, 6, 0.62);
+  border: 1px solid var(--bronze-edge);
+  border-radius: 3px;
+}
+
+.hunger .gauge-track {
+  direction: rtl;
+}
+
+.gauge-seg {
+  height: 8px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 1px;
+}
+
+.gauge-fill {
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.health .gauge-fill {
+  background: linear-gradient(#e0574d, #8e1a17);
+}
+
+.hunger .gauge-fill {
+  background: linear-gradient(#e8bd6a, #9f6a22);
+}
+
+.gauge.low .gauge-fill {
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+.vital-glyph {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7));
+}
+
+.health .glyph-fill {
+  fill: #c8352e;
+  stroke: rgba(0, 0, 0, 0.45);
+}
+
+.hunger .glyph-fill {
+  fill: #d9a650;
+  stroke: rgba(0, 0, 0, 0.45);
+}
+
+.glyph-line {
+  fill: none;
+  stroke: #6b4416;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.gauge-num {
+  min-width: 18px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ink);
+  text-shadow: 0 1px 2px #000;
+}
+
+.air {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 5px);
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 3px;
+  transition: opacity 0.3s;
+}
+
+.bubble {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(205, 236, 255, 0.65);
+  background: radial-gradient(circle at 35% 30%, #fff 0, #c7e8ff 22%, rgba(90, 160, 220, 0.5) 60%, rgba(40, 90, 150, 0.3));
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.bubble.popped {
+  opacity: 0.12;
+  transform: scale(0.6);
+}
+
+/* Red edge: flashed by script on a hit, pulsing while health is low. */
+.vignette {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(150, 12, 10, 0.5) 82%, rgba(90, 0, 0, 0.85) 100%);
+}
+
+.vignette-low.on {
+  animation: low-health 1.4s ease-in-out infinite;
+}
+
+/* Boss bar: name over a framed bar; a pale lag strip trails the red fill. */
+.boss {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  width: min(560px, 60vw);
+  transform: translateX(-50%);
+  text-align: center;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+.boss-name {
+  margin-bottom: 5px;
+  font: 600 18px var(--font-display);
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-shadow: 0 1px 3px #000, 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.boss-track {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  background: rgba(10, 6, 5, 0.75);
+  border: 1px solid var(--bronze-edge);
+  border-radius: 2px;
+  box-shadow: var(--shadow);
+}
+
+.boss-lag,
+.boss-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.boss-lag {
+  background: rgba(240, 205, 150, 0.55);
+  transition: width 0.6s ease 0.35s;
+}
+
+.boss-fill {
+  background: linear-gradient(#c3342a, #6d0f0c);
+  transition: width 0.12s;
+}
+
+/* Toasts under the boss bar, pickups bottom right. */
+.toasts,
+.pickups {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.toasts {
+  top: 78px;
+  left: 50%;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+.pickups {
+  right: 22px;
+  bottom: 130px;
+  align-items: flex-end;
+}
+
+.feed-line {
+  padding: 5px 14px;
+  font: 15px var(--font-display);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--bronze-edge);
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  animation: feed-in 0.22s ease-out;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.pickups .feed-line {
+  padding: 3px 10px;
+  font: 600 13px var(--font-ui);
+}
+
+.feed-line.leaving {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.debug {
+  position: fixed;
+  top: 8px;
+  left: 10px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #ece6d5;
+  white-space: pre;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 3px;
+}
+
+@keyframes pulse {
+  50% {
+    filter: brightness(1.6);
+  }
+}
+
+@keyframes low-health {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes feed-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

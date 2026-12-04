@@ -1,0 +1,23 @@
+{
+  "name": "deepvale",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "shot": "node tools/shot.mjs",
+    "textures": "python tools/build_textures.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1",
+    "vite": "^7.3.8"
+  },
+  "private": true
+}
